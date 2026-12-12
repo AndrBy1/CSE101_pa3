@@ -1,0 +1,115 @@
+==35583== Memcheck, a memory error detector
+==35583== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
+==35583== Using Valgrind-3.18.1-42b08ed5bd-20211015 and LibVEX; rerun with -h for copyright info
+==35583== Command: ./ModelGraphTest -v
+==35583== 
+--35583-- Valgrind options:
+--35583--    --leak-check=full
+--35583--    -v
+--35583-- Contents of /proc/version:
+--35583--   Linux version 5.15.133.1-microsoft-standard-WSL2 (root@1c602f52c2e4) (gcc (GCC) 11.2.0, GNU ld (GNU Binutils) 2.37) #1 SMP Thu Oct 5 21:02:42 UTC 2023
+--35583-- 
+--35583-- Arch and hwcaps: AMD64, LittleEndian, amd64-cx16-lzcnt-rdtscp-sse3-ssse3-avx-avx2-bmi-f16c-rdrand-rdseed
+--35583-- Page sizes: currently 4096, max supported 4096
+--35583-- Valgrind library directory: /usr/libexec/valgrind
+--35583-- Reading syms from /home/andrewbyi/cse101/pa3/ModelGraphTest
+--35583-- Reading syms from /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+--35583--   Considering /usr/lib/debug/.build-id/15/921ea631d9f36502d20459c43e5c85b7d6ab76.debug ..
+--35583--   .. build-id is valid
+--35583-- Reading syms from /usr/libexec/valgrind/memcheck-amd64-linux
+--35583--    object doesn't have a symbol table
+--35583--    object doesn't have a dynamic symbol table
+--35583-- Scheduler: using generic scheduler lock implementation.
+--35583-- Reading suppressions file: /usr/libexec/valgrind/default.supp
+==35583== embedded gdbserver: reading from /tmp/vgdb-pipe-from-vgdb-to-35583-by-andrewbyi-on-???
+==35583== embedded gdbserver: writing to   /tmp/vgdb-pipe-to-vgdb-from-35583-by-andrewbyi-on-???
+==35583== embedded gdbserver: shared mem   /tmp/vgdb-pipe-shared-mem-vgdb-35583-by-andrewbyi-on-???
+==35583== 
+==35583== TO CONTROL THIS PROCESS USING vgdb (which you probably
+==35583== don't want to do, unless you know exactly what you're doing,
+==35583== or are doing some strange experiment):
+==35583==   /usr/bin/vgdb --pid=35583 ...command...
+==35583== 
+==35583== TO DEBUG THIS PROCESS USING GDB: start GDB like this
+==35583==   /path/to/gdb ./ModelGraphTest
+==35583== and then give GDB the following command
+==35583==   target remote | /usr/bin/vgdb --pid=35583
+==35583== --pid is optional if only one valgrind process is running
+==35583== 
+--35583-- REDIR: 0x402aa40 (ld-linux-x86-64.so.2:strlen) redirected to 0x580bcec2 (???)
+--35583-- REDIR: 0x402a810 (ld-linux-x86-64.so.2:index) redirected to 0x580bcedc (???)
+--35583-- Reading syms from /usr/libexec/valgrind/vgpreload_core-amd64-linux.so
+--35583--    object doesn't have a symbol table
+--35583-- Reading syms from /usr/libexec/valgrind/vgpreload_memcheck-amd64-linux.so
+--35583--    object doesn't have a symbol table
+==35583== WARNING: new redirection conflicts with existing -- ignoring it
+--35583--     old: 0x0402aa40 (strlen              ) R-> (0000.0) 0x580bcec2 ???
+--35583--     new: 0x0402aa40 (strlen              ) R-> (2007.0) 0x0484ee30 strlen
+--35583-- REDIR: 0x4027220 (ld-linux-x86-64.so.2:strcmp) redirected to 0x484fcd0 (strcmp)
+--35583-- REDIR: 0x402afa0 (ld-linux-x86-64.so.2:mempcpy) redirected to 0x4853840 (mempcpy)
+--35583-- Reading syms from /usr/lib/x86_64-linux-gnu/libc.so.6
+--35583--   Considering /usr/lib/debug/.build-id/c2/89da5071a3399de893d2af81d6a30c62646e1e.debug ..
+--35583--   .. build-id is valid
+==35583== WARNING: new redirection conflicts with existing -- ignoring it
+--35583--     old: 0x04905c60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--35583--     new: 0x04905c60 (memalign            ) R-> (1017.0) 0x0484e050 aligned_alloc
+==35583== WARNING: new redirection conflicts with existing -- ignoring it
+--35583--     old: 0x04905c60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--35583--     new: 0x04905c60 (memalign            ) R-> (1017.0) 0x0484e020 aligned_alloc
+==35583== WARNING: new redirection conflicts with existing -- ignoring it
+--35583--     old: 0x04905c60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--35583--     new: 0x04905c60 (memalign            ) R-> (1017.0) 0x0484e050 aligned_alloc
+==35583== WARNING: new redirection conflicts with existing -- ignoring it
+--35583--     old: 0x04905c60 (memalign            ) R-> (1011.0) 0x0484e080 memalign
+--35583--     new: 0x04905c60 (memalign            ) R-> (1017.0) 0x0484e020 aligned_alloc
+--35583-- REDIR: 0x4908720 (libc.so.6:strnlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49089e0 (libc.so.6:strpbrk) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49082e0 (libc.so.6:strcmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4926cd0 (libc.so.6:wcsnlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49096d0 (libc.so.6:memset) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4925540 (libc.so.6:wcslen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909c10 (libc.so.6:memcpy@@GLIBC_2.14) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4925370 (libc.so.6:wcschr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908260 (libc.so.6:index) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908960 (libc.so.6:rindex) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49095a0 (libc.so.6:memmove) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+==35583== Preferring higher priority redirection:
+--35583--     old: 0x04a007c0 (__memcpy_avx_unalign) R-> (2018.0) 0x04850f90 __memcpy_avx_unaligned_erms
+--35583--     new: 0x04a007c0 (__memcpy_avx_unalign) R-> (2018.1) 0x04852880 memmove
+--35583-- REDIR: 0x49253f0 (libc.so.6:wcscmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49099e0 (libc.so.6:stpncpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49259b0 (libc.so.6:wmemchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908830 (libc.so.6:strncmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909a70 (libc.so.6:strcasecmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908420 (libc.so.6:strcspn) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4925470 (libc.so.6:wcscpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49081d0 (libc.so.6:strcat) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909b60 (libc.so.6:strncasecmp_l) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909480 (libc.so.6:bcmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4911570 (libc.so.6:memrchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x490b010 (libc.so.6:strchrnul) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908390 (libc.so.6:strcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909b10 (libc.so.6:strcasecmp_l) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49086a0 (libc.so.6:strlen) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49088d0 (libc.so.6:strncpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909950 (libc.so.6:stpcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49093f0 (libc.so.6:memchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4908b00 (libc.so.6:strspn) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49097d0 (libc.so.6:mempcpy) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x4909ac0 (libc.so.6:strncasecmp) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x490af80 (libc.so.6:rawmemchr) redirected to 0x483f220 (_vgnU_ifunc_wrapper)
+--35583-- REDIR: 0x49fd610 (libc.so.6:__strrchr_avx2) redirected to 0x484e810 (rindex)
+--35583-- REDIR: 0x49f8940 (libc.so.6:__strcmp_avx2) redirected to 0x484fbd0 (strcmp)
+--35583-- REDIR: 0x49050a0 (libc.so.6:malloc) redirected to 0x4848820 (malloc)
+--35583-- REDIR: 0x49053e0 (libc.so.6:free) redirected to 0x484b210 (free)
+--35583-- REDIR: 0x49fd400 (libc.so.6:__strchrnul_avx2) redirected to 0x4853330 (strchrnul)
+--35583-- REDIR: 0x4a00780 (libc.so.6:__mempcpy_avx_unaligned_erms) redirected to 0x4853440 (mempcpy)
+--35583-- REDIR: 0x49fd7e0 (libc.so.6:__strlen_avx2) redirected to 0x484ed10 (strlen)
+==35583== 
+==35583== HEAP SUMMARY:
+==35583==     in use at exit: 0 bytes in 0 blocks
+==35583==   total heap usage: 3,410 allocs, 3,410 frees, 111,728 bytes allocated
+==35583== 
+==35583== All heap blocks were freed -- no leaks are possible
+==35583== 
+==35583== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
